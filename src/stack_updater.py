@@ -38,6 +38,8 @@ logging.basicConfig(
     handlers=[logging.FileHandler(LOG_FILE), logging.StreamHandler()]
 )
 log = logging.getLogger(__name__)
+# httpx logs every getUpdates poll at INFO, including the URL with the bot token
+logging.getLogger("httpx").setLevel(logging.WARNING)
 
 # =============================================================================
 # PROJECT MODULES
